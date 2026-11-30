@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job agent</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#17222d;--mute:#5d6b78;--line:#dce2e8;--accent:#0b6b63;--warn:#9a5b00;--bad:#a23a3a}
+@media (prefers-color-scheme:dark){:root{--bg:#10171d;--panel:#18222b;--ink:#e6ecf1;--mute:#93a1ad;--line:#2a3743;--accent:#4cc3b7;--warn:#e3a33b;--bad:#e07a7a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 20px}h2{font-size:16px;margin:32px 0 10px}
+.stats{display:flex;flex-wrap:wrap;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.stat{flex:1 1 130px;padding:14px 16px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.stat span{color:var(--mute);font-size:13px}
+.wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);white-space:nowrap}tr:last-child td{border-bottom:0}
+a{color:var(--accent)}.score{font-weight:700;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;border:1px solid var(--line);font-size:12px;white-space:nowrap}
+.pill.good{color:var(--accent);border-color:var(--accent)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.bad{color:var(--bad);border-color:var(--bad)}
+form.inline{display:inline}button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:3px 9px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.mute{color:var(--mute)}
+</style></head><body><main>
+<h1>Job application agent</h1>
+
+<div class="stats" id="stats">
+  {% for label,key in [("Jobs tracked","total_jobs"),("Scored","scored"),("Strong matches","strong_matches"),("Applications","applied"),("Emails sent","emails_sent"),("Drafts (dry run)","emails_drafted")] %}
+  <div class="stat"><b data-k="{{ key }}">{{ stats[key] }}</b><span>{{ label }}</span></div>
+  {% endfor %}
+</div>
+
+<h2>Jobs</h2>
+<div class="bar">
+  <form method="get">Minimum score <input type="number" name="min_score" value="{{ min_score|int }}" min="0" max="100" style="width:70px"> <button>Apply filter</button></form>
+  <form method="post" action="/train" class="inline"><button title="Needs at least 10 labelled jobs">Retrain relevance model</button></form>
+  <span class="mute">Use the thumbs to teach the agent what you like.</span>
+</div>
+<div class="wrap"><table>
+<tr><th>Score</th><th>Role</th><th>Company</th><th>Location</th><th>Status</th><th>Reason</th><th>Feedback</th></tr>
+{% for j in jobs %}
+<tr>
+  <td class="score">{{ j.score|round|int if j.score is not none else "-" }}</td>
+  <td><a href="{{ j.url }}" target="_blank" rel="noopener">{{ j.title }}</a></td>
+  <td>{{ j.company }}</td><td>{{ j.location }}</td>
+  <td><span class="pill {{ 'good' if j.status in ('applied','email_sent') else 'warn' if 'dry_run' in (j.status or '') else 'bad' if 'failed' in (j.status or '') or j.status=='no_contact' else '' }}">{{ j.status }}</span></td>
+  <td>{{ j.reason or "" }}</td>
+  <td>
+    <form class="inline" method="post" action="/feedback/{{ j.hash }}/1"><button aria-label="Relevant" {{ 'disabled' if j.feedback==1 }}>Good fit</button></form>
+    <form class="inline" method="post" action="/feedback/{{ j.hash }}/0"><button aria-label="Not relevant" {{ 'disabled' if j.feedback==0 }}>Not a fit</button></form>
+  </td>
+</tr>
+{% else %}<tr><td colspan="7">No jobs yet. Run <code>python main.py --demo</code> or <code>python main.py --once</code>.</td></tr>{% endfor %}
+</table></div>
+
+<h2>Emails</h2>
+<div class="wrap"><table>
+<tr><th>When</th><th>Company</th><th>To</th><th>Subject</th><th>Status</th></tr>
+{% for e in emails %}<tr><td>{{ e.created_at }}</td><td>{{ e.company }}</td><td>{{ e.to_addr }}</td><td>{{ e.subject }}</td>
+<td><span class="pill {{ 'good' if e.status=='sent' else 'warn' if e.status=='dry_run' else 'bad' }}">{{ e.status }}</span></td></tr>
+{% else %}<tr><td colspan="5">No emails yet.</td></tr>{% endfor %}
+</table></div>
+
+<h2>Runs</h2>
+<div class="wrap"><table>
+<tr><th>Started</th><th>Scraped</th><th>New</th><th>Matched</th><th>Applied</th><th>Emailed</th></tr>
+{% for r in runs %}<tr><td>{{ r.started_at }}</td><td>{{ r.scraped }}</td><td>{{ r.new_jobs }}</td><td>{{ r.matched }}</td><td>{{ r.applied }}</td><td>{{ r.emailed }}</td></tr>
+{% else %}<tr><td colspan="6">No runs yet.</td></tr>{% endfor %}
+</table></div>
+</main>
+<script>
+setInterval(async()=>{try{const r=await fetch("/api/state");const d=await r.json();
+document.querySelectorAll("#stats [data-k]").forEach(el=>{if(d.stats[el.dataset.k]!==undefined)el.textContent=d.stats[el.dataset.k]})}catch(e){}},10000);
+</script></body></html>

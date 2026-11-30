@@ -1,0 +1,36 @@
+# Autonomous AI Job Application Agent - full install (every algorithm in the project)
+# Python 3.10, 3.11 or 3.12 recommended.
+#
+#   python -m venv venv
+#   venv\Scripts\activate            (Windows PowerShell)   |   source venv/bin/activate   (Mac / Linux)
+#   pip install -r requirements.txt
+#   playwright install chromium       (only needed for real portal applying / career pages)
+#
+# Lighter install without PyTorch (~2 GB smaller): pip install -r requirements-lite.txt
+
+# --- Agent orchestration (graph.py) ------------------------------------------
+langgraph>=0.2.0              # multi-agent graph, shared state, conditional routing
+
+# --- LLM (scorer.py, email_writer.py, check_model.py) -----------------------
+google-genai>=1.0.0           # Gemini API client
+
+# --- Scraping and web automation (scraper.py, applier.py) -------------------
+requests>=2.31.0              # RemoteOK, Remotive, Adzuna, Hunter APIs
+playwright>=1.40.0            # browser automation for career pages and portal auto-apply
+
+# --- ML / deep learning (scorer.py, classifier.py) --------------------------
+sentence-transformers>=2.7.0  # embeddings (all-MiniLM-L6-v2); installs PyTorch automatically
+scikit-learn>=1.3.0           # TF-IDF + logistic regression relevance model
+joblib>=1.3.0                 # saves / loads the trained model
+numpy>=1.24.0
+
+# --- Email discovery and delivery (email_finder.py, mailer.py) --------------
+dnspython>=2.4.0              # MX lookup to check a company domain can receive mail
+# Gmail sending uses Python's built-in smtplib, nothing to install.
+
+# --- Memory, scheduling, report, dashboard ----------------------------------
+# Memory uses Python's built-in sqlite3, nothing to install.
+apscheduler>=3.10.0,<4        # daily schedule (v4 changed its API, so stay on 3.x)
+jinja2>=3.1.0                 # HTML report template
+flask>=3.0.0                  # real-time dashboard
+python-dotenv>=1.0.0          # loads secrets from .env

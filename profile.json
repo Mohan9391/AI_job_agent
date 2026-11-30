@@ -1,0 +1,16 @@
+{
+  "name": "Your Name",
+  "email": "you@gmail.com",
+  "phone": "+91-0000000000",
+  "linkedin": "https://linkedin.com/in/yourname",
+  "github": "https://github.com/yourname",
+  "resume_path": "resume.pdf",
+  "summary": "Final-year CS student with hands-on experience in Python, machine learning, NLP and LLM-based agentic systems (LangGraph, Gemini). Built end-to-end projects with Flask, SQL and scheduled pipelines.",
+  "skills": ["python", "machine learning", "deep learning", "nlp", "llm", "langgraph", "flask", "sql", "pandas", "scikit-learn", "pytorch", "git"],
+  "target_roles": ["machine learning engineer", "ai engineer", "data scientist", "python developer", "nlp engineer"],
+  "locations": ["india", "remote", "hyderabad", "bangalore"],
+  "remote_ok": true,
+  "max_experience_years": 2,
+  "exclude_keywords": ["senior", "lead", "principal", "staff", "director", "manager", "10+ years", "5+ years"],
+  "search_queries": ["machine learning", "python", "ai engineer", "data scientist"]
+}

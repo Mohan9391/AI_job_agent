@@ -1,0 +1,29 @@
+<!doctype html>
+<html><body style="margin:0;background:#f3f5f7;font-family:Arial,Helvetica,sans-serif;color:#1c2630">
+<div style="max-width:680px;margin:0 auto;background:#fff;padding:28px">
+  <h2 style="margin:0 0 4px">Job search report, {{ date }}</h2>
+  {% if dry_run %}<p style="margin:0 0 16px;color:#8a5a00;font-size:13px">Dry run: no emails were sent and no applications submitted.</p>{% endif %}
+  <p style="font-size:15px;line-height:1.5">Scraped <b>{{ scraped }}</b> listings, <b>{{ new }}</b> were new after filtering,
+     <b>{{ matched|length }}</b> scored high enough to act on. Applied to <b>{{ applied|length }}</b>, emailed <b>{{ emailed|length }}</b>.</p>
+
+  <h3>Top matches</h3>
+  {% if matched %}
+  <table width="100%" cellpadding="8" style="border-collapse:collapse;font-size:14px">
+    <tr style="text-align:left;border-bottom:2px solid #1c2630"><th>Role</th><th>Company</th><th>Score</th><th>Why</th></tr>
+    {% for j in matched[:15] %}
+    <tr style="border-bottom:1px solid #dde2e7">
+      <td><a href="{{ j.url }}" style="color:#0b6b63">{{ j.title }}</a></td>
+      <td>{{ j.company }}</td><td><b>{{ j.score|round|int }}</b></td><td>{{ j.reason }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No new strong matches today.</p>{% endif %}
+
+  <h3>Applications</h3>
+  {% for j in applied %}<p style="margin:4px 0">{{ j.title }}, {{ j.company }}</p>{% else %}<p>None today.</p>{% endfor %}
+
+  <h3>Cold emails</h3>
+  {% for j in emailed %}<p style="margin:4px 0">{{ j.title }}, {{ j.company }} to {{ j.hr_email }}</p>{% else %}<p>None today.</p>{% endfor %}
+
+  <p style="margin-top:24px;font-size:13px;color:#5b6772">All time: {{ totals.total_jobs }} jobs tracked, {{ totals.emails_sent }} emails sent, {{ totals.applied }} applications.</p>
+</div></body></html>

@@ -1,0 +1,15 @@
+# Lite install: everything except sentence-transformers / PyTorch.
+# Scoring then uses keyword overlap instead of embeddings; all other features work the same.
+# After install: playwright install chromium
+langgraph>=0.2.0
+google-genai>=1.0.0
+requests>=2.31.0
+playwright>=1.40.0
+scikit-learn>=1.3.0
+joblib>=1.3.0
+numpy>=1.24.0
+dnspython>=2.4.0
+apscheduler>=3.10.0,<4
+jinja2>=3.1.0
+flask>=3.0.0
+python-dotenv>=1.0.0

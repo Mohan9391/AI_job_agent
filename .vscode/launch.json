@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Demo run (no keys needed)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py",
+     "args": ["--demo"], "cwd": "${workspaceFolder}", "console": "integratedTerminal", "env": {"PYTHONPATH": "${workspaceFolder}"}},
+    {"name": "Check models", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py",
+     "args": ["--check"], "cwd": "${workspaceFolder}", "console": "integratedTerminal", "env": {"PYTHONPATH": "${workspaceFolder}"}},
+    {"name": "Dashboard", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py",
+     "args": ["--dashboard"], "cwd": "${workspaceFolder}", "console": "integratedTerminal", "env": {"PYTHONPATH": "${workspaceFolder}"}},
+    {"name": "Test SQL memory", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/memory/db.py",
+     "cwd": "${workspaceFolder}", "console": "integratedTerminal", "env": {"PYTHONPATH": "${workspaceFolder}"}}
+  ]
+}
