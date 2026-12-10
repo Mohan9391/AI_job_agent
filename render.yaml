@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ai-job-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-lite.txt gunicorn
+    startCommand: python main.py --demo && gunicorn dashboard.app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DRY_RUN
+        value: "true"

@@ -9,7 +9,7 @@ from config import (GMAIL_ADDRESS, GMAIL_APP_PASSWORD, DRY_RUN, MAX_EMAILS_PER_D
                     EMAIL_DELAY_SECONDS, OUTBOX_DIR, BASE_DIR)
 from memory import db
 
-def send_cold_email(job, to_addr, subject, body, profile, force_dry_run=False):
+def _build(to_addr, subject, body, attachment=None, html=False):
     msg = EmailMessage()
     msg["From"], msg["To"], msg["Subject"] = GMAIL_ADDRESS, to_addr, subject
     if html:
