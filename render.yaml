@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements-lite.txt gunicorn
-    startCommand: python main.py --demo && gunicorn dashboard.app:app --bind 0.0.0.0:$PORT
+    startCommand: python main.py --demo && gunicorn dashboard.app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
