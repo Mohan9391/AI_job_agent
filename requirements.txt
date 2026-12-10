@@ -33,6 +33,7 @@ dnspython>=2.4.0              # MX lookup to check a company domain can receive 
 apscheduler>=3.10.0,<4        # daily schedule (v4 changed its API, so stay on 3.x)
 jinja2>=3.1.0                 # HTML report template
 flask>=3.0.0                  # real-time dashboard
+gunicorn>=21.2.0              # production WSGI server for Render
 python-dotenv>=1.0.0          # loads secrets from .env
 # --- FastAPI backend ---
 # --- FastAPI backend ---
