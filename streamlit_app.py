@@ -1,13 +1,13 @@
 """Agent 9 - real-time Flask dashboard (requirement 9)."""
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from flask import Flask, render_template, jsonify, request, redirect, url_for
 from memory import db
 from agents import classifier
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=str(Path(__file__).resolve().parent / "dashboard" / "templates"))
 db.init_db()
 
 @app.route("/")
